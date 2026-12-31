@@ -1,0 +1,28 @@
+server:
+  port: 8082
+
+spring:
+  application:
+    name: day01-langchain4j
+
+langchain4j:
+  ollama:
+    chat-model:
+      base-url: ${OLLAMA_BASE_URL:http://localhost:11434}
+      model-name: ${OLLAMA_MODEL:qwen3:4b}
+      temperature: 0.0
+      num-ctx: 4096
+      timeout: 120s
+      # Disabled because ObservabilityConfig registers a PII-safe ChatModelListener bean
+      log-requests: false
+      log-responses: false
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+logging:
+  level:
+    com.example.agentic: INFO

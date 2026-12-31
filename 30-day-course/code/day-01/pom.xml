@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>3.5.16</version>
+        <relativePath/>
+    </parent>
+
+    <groupId>com.example.agentic</groupId>
+    <artifactId>day01-parent</artifactId>
+    <version>1.0.0-SNAPSHOT</version>
+    <packaging>pom</packaging>
+
+    <name>30-Day Agentic AI Course - Day 1 Parent</name>
+    <description>Isolated runnable Spring AI and LangChain4j modules talking to local Ollama</description>
+
+    <modules>
+        <module>day01-spring-ai</module>
+        <module>day01-langchain4j</module>
+    </modules>
+
+    <properties>
+        <java.version>17</java.version>
+        <maven.compiler.parameters>true</maven.compiler.parameters>
+        <spring-ai.version>1.1.8</spring-ai.version>
+        <langchain4j.version>1.25.0-beta35</langchain4j.version>
+    </properties>
+
+    <build>
+        <pluginManagement>
+            <plugins>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-compiler-plugin</artifactId>
+                    <configuration>
+                        <parameters>true</parameters>
+                    </configuration>
+                </plugin>
+            </plugins>
+        </pluginManagement>
+    </build>
+</project>
